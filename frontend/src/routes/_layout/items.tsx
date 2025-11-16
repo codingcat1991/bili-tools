@@ -3,6 +3,7 @@ import {
   EmptyState,
   Flex,
   Heading,
+  Link,
   Table,
   VStack,
 } from "@chakra-ui/react"
@@ -87,8 +88,8 @@ function ItemsTable() {
       <Table.Root size={{ base: "sm", md: "md" }}>
         <Table.Header>
           <Table.Row>
-            <Table.ColumnHeader w="sm">ID</Table.ColumnHeader>
             <Table.ColumnHeader w="sm">Title</Table.ColumnHeader>
+            <Table.ColumnHeader w="sm">Status</Table.ColumnHeader>
             <Table.ColumnHeader w="sm">Description</Table.ColumnHeader>
             <Table.ColumnHeader w="sm">Actions</Table.ColumnHeader>
           </Table.Row>
@@ -97,10 +98,17 @@ function ItemsTable() {
           {items?.map((item) => (
             <Table.Row key={item.id} opacity={isPlaceholderData ? 0.5 : 1}>
               <Table.Cell truncate maxW="sm">
-                {item.id}
+                <Link 
+                  href={item.youtube_url} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  color="blue.500"
+                >
+                  {item.title || item.youtube_url}
+                </Link>
               </Table.Cell>
               <Table.Cell truncate maxW="sm">
-                {item.title}
+                {item.status}
               </Table.Cell>
               <Table.Cell
                 color={!item.description ? "gray" : "inherit"}

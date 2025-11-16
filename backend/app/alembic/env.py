@@ -1,4 +1,3 @@
-import os
 from logging.config import fileConfig
 
 from alembic import context
@@ -18,10 +17,12 @@ fileConfig(config.config_file_name)
 # target_metadata = mymodel.Base.metadata
 # target_metadata = None
 
-from app.models import SQLModel  # noqa
-from app.core.config import settings # noqa
+from app.core.account.models import SQLModel as account_model
+from app.mover.models import SQLModel as mover_model
+from app.core.config import settings  # noqa
 
-target_metadata = SQLModel.metadata
+target_metadata = account_model.metadata
+
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
@@ -47,7 +48,7 @@ def run_migrations_offline():
     """
     url = get_url()
     context.configure(
-        url=url, target_metadata=target_metadata, literal_binds=True, compare_type=True
+        url=url, target_metadata=[account_model.metadata,mover_model.metadata], literal_binds=True, compare_type=True
     )
 
     with context.begin_transaction():

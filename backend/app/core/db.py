@@ -1,8 +1,12 @@
+from collections.abc import Generator
+from typing import Annotated
+
+from fastapi import Depends
 from sqlmodel import Session, create_engine, select
 
-from app import crud
+from app.core.account import crud
 from app.core.config import settings
-from app.models import User, UserCreate
+from app.core.account.models import User, UserCreate
 
 engine = create_engine(str(settings.SQLALCHEMY_DATABASE_URI))
 
@@ -31,3 +35,11 @@ def init_db(session: Session) -> None:
             is_superuser=True,
         )
         user = crud.create_user(session=session, user_create=user_in)
+
+
+def get_db() -> Generator[Session, None, None]:
+    with Session(engine) as session:
+        yield session
+
+
+SessionDepend = Annotated[Session, Depends(get_db)]

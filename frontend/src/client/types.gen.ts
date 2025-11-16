@@ -14,15 +14,32 @@ export type HTTPValidationError = {
 };
 
 export type ItemCreate = {
-    title: string;
+    youtube_url: string;
+    video_id?: (string | null);
+    cover?: (boolean | null);
+    title?: (string | null);
+    tags?: (object | null);
+    partition?: (string | null);
     description?: (string | null);
+    schedule?: (string | null);
+    collection?: (string | null);
+    subtitle?: (boolean | null);
 };
 
 export type ItemPublic = {
-    title: string;
+    youtube_url: string;
+    video_id?: (string | null);
+    cover?: (boolean | null);
+    title?: (string | null);
+    partition?: (string | null);
     description?: (string | null);
+    schedule?: (string | null);
+    collection?: (string | null);
+    subtitle?: (boolean | null);
     id: string;
     owner_id: string;
+    status: string;
+    create_time: string;
 };
 
 export type ItemsPublic = {
@@ -31,8 +48,15 @@ export type ItemsPublic = {
 };
 
 export type ItemUpdate = {
+    youtube_url: string;
+    video_id?: (string | null);
+    cover?: (boolean | null);
     title?: (string | null);
+    partition?: (string | null);
     description?: (string | null);
+    schedule?: (string | null);
+    collection?: (string | null);
+    subtitle?: (boolean | null);
 };
 
 export type Message = {
@@ -107,6 +131,14 @@ export type ValidationError = {
     type: string;
 };
 
+export type ItemsExtractVideoTitleData = {
+    youtubeUrl: string;
+};
+
+export type ItemsExtractVideoTitleResponse = ({
+    [key: string]: unknown;
+});
+
 export type ItemsReadItemsData = {
     limit?: number;
     skip?: number;
@@ -138,6 +170,13 @@ export type ItemsDeleteItemData = {
 };
 
 export type ItemsDeleteItemResponse = (Message);
+
+export type ItemsPublishItemData = {
+    id: string;
+    requestBody: ItemUpdate;
+};
+
+export type ItemsPublishItemResponse = (ItemPublic);
 
 export type LoginLoginAccessTokenData = {
     formData: Body_login_login_access_token;

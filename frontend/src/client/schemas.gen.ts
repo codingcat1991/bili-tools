@@ -71,11 +71,60 @@ export const HTTPValidationErrorSchema = {
 
 export const ItemCreateSchema = {
     properties: {
-        title: {
+        youtube_url: {
             type: 'string',
             maxLength: 255,
             minLength: 1,
+            title: 'Youtube Url'
+        },
+        video_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Video Id'
+        },
+        cover: {
+            anyOf: [
+                {
+                    type: 'boolean'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Cover',
+            default: true
+        },
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
             title: 'Title'
+        },
+        partition: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Partition',
+            default: '知识'
         },
         description: {
             anyOf: [
@@ -88,20 +137,105 @@ export const ItemCreateSchema = {
                 }
             ],
             title: 'Description'
+        },
+        schedule: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Schedule'
+        },
+        collection: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Collection'
+        },
+        subtitle: {
+            anyOf: [
+                {
+                    type: 'boolean'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Subtitle',
+            default: false
         }
     },
     type: 'object',
-    required: ['title'],
+    required: ['youtube_url'],
     title: 'ItemCreate'
 } as const;
 
 export const ItemPublicSchema = {
     properties: {
-        title: {
+        youtube_url: {
             type: 'string',
             maxLength: 255,
             minLength: 1,
+            title: 'Youtube Url'
+        },
+        video_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Video Id'
+        },
+        cover: {
+            anyOf: [
+                {
+                    type: 'boolean'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Cover',
+            default: true
+        },
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
             title: 'Title'
+        },
+        partition: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Partition',
+            default: '知识'
         },
         description: {
             anyOf: [
@@ -114,6 +248,42 @@ export const ItemPublicSchema = {
                 }
             ],
             title: 'Description'
+        },
+        schedule: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Schedule'
+        },
+        collection: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Collection'
+        },
+        subtitle: {
+            anyOf: [
+                {
+                    type: 'boolean'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Subtitle',
+            default: false
         },
         id: {
             type: 'string',
@@ -124,15 +294,54 @@ export const ItemPublicSchema = {
             type: 'string',
             format: 'uuid',
             title: 'Owner Id'
+        },
+        status: {
+            type: 'string',
+            title: 'Status'
+        },
+        create_time: {
+            type: 'string',
+            format: 'date-time',
+            title: 'Create Time'
         }
     },
     type: 'object',
-    required: ['title', 'id', 'owner_id'],
+    required: ['youtube_url', 'id', 'owner_id', 'status', 'create_time'],
     title: 'ItemPublic'
 } as const;
 
 export const ItemUpdateSchema = {
     properties: {
+        youtube_url: {
+            type: 'string',
+            maxLength: 255,
+            minLength: 1,
+            title: 'Youtube Url'
+        },
+        video_id: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Video Id'
+        },
+        cover: {
+            anyOf: [
+                {
+                    type: 'boolean'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Cover',
+            default: true
+        },
         title: {
             anyOf: [
                 {
@@ -146,6 +355,19 @@ export const ItemUpdateSchema = {
             ],
             title: 'Title'
         },
+        partition: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Partition',
+            default: '知识'
+        },
         description: {
             anyOf: [
                 {
@@ -157,9 +379,46 @@ export const ItemUpdateSchema = {
                 }
             ],
             title: 'Description'
+        },
+        schedule: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Schedule'
+        },
+        collection: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Collection'
+        },
+        subtitle: {
+            anyOf: [
+                {
+                    type: 'boolean'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Subtitle',
+            default: false
         }
     },
     type: 'object',
+    required: ['youtube_url'],
     title: 'ItemUpdate'
 } as const;
 
