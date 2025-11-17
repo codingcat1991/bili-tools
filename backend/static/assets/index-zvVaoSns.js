@@ -1,0 +1,1 @@
+import{k as r,j as e,C as t,o as a,T as n}from"./index-CbnjBiFQ.js";function i(){const{user:s}=r();return e.jsx(t,{maxW:"full",children:e.jsxs(a,{pt:12,m:4,children:[e.jsxs(n,{fontSize:"2xl",truncate:!0,maxW:"sm",children:["Hi, ",s?.full_name||s?.email," 👋🏼"]}),e.jsx(n,{children:"Welcome back, nice to see you again!"})]})})}export{i as component};

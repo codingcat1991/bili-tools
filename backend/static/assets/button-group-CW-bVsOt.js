@@ -1,0 +1,1 @@
+import{r as t,a9 as u,j as s,av as p,aw as i}from"./index-CbnjBiFQ.js";const P=t.forwardRef(function(r,e){const o=u({key:"button"}),[a,n]=t.useMemo(()=>o.splitVariantProps(r),[r,o]);return s.jsx(p,{value:a,children:s.jsx(i,{ref:e,...n})})});export{P as B};

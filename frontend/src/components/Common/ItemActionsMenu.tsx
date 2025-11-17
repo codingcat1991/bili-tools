@@ -99,7 +99,7 @@ export const ItemActionsMenu = ({ item }: ItemActionsMenuProps) => {
         description: data.description,
         cover: data.cover,
         partition: data.partition,
-        tags: data.tags,
+        // tags: data.tags,
         schedule: data.schedule,
         collection: data.collection,
         subtitle: data.subtitle,
